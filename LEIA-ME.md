@@ -1,6 +1,6 @@
 # Velah Books · app real (beta)
 
-Loja, biblioteca e leitor noturno da RSET Publisher, ligados a uma base de dados real (Supabase) e prontos para pagamentos Stripe.
+Loja, biblioteca e leitor noturno da G Publisher, ligados a uma base de dados real (Supabase) e prontos para pagamentos Stripe.
 
 ## O que já está a funcionar
 
@@ -67,7 +67,7 @@ Até estes passos estarem feitos, o botão de pagar mostra "Os pagamentos ainda 
 
 Menu da conta → **Administração → Importar manuscrito**:
 
-1. Carrega o ficheiro .md, que pode ser o "manuscrito final" do projeto RSET.
+1. Carrega o ficheiro .md, que pode ser o "manuscrito final" do projeto G Publisher.
 2. Carrega em **Analisar capítulos**. Títulos `#` são partes e `##` são capítulos. Os exercícios `\line` e `\sign`, as caixas `:::box` e os `[[QR: …]]` passam a ser interativos no leitor.
 3. Confirma os capítulos grátis. Por defeito ficam grátis tudo até ao "Capítulo 1", inclusive.
 4. Preenche preço, estado, descrição e capa. A capa pode ser uma imagem por URL ou a capa automática da Coleção Velah, com cor e desenho à escolha.
@@ -89,7 +89,7 @@ Para atualizar um livro já publicado, escolhe-o em "Substituir o conteúdo de".
 
 | Pasta ou ficheiro | O que é |
 |---|---|
-| `index.html` | A app completa (gerada por `build.py` a partir do protótipo + `src/`) |
+| `index.html` | A app completa. Desde 02/12/2026 edita-se diretamente (o protótipo base do `build.py` já não existe); mantém `src/` igual às mesmas partes do `index.html` |
 | `config.js` | Endereço e chave pública do Supabase (pode estar visível; a segurança está nas regras da base de dados) |
 | `vendor/` | Bibliotecas (supabase-js 2.45.4, marked 12.0.2), servidas a partir do próprio site |
 | `supabase/migrations/` | Esquema da base de dados, regras de acesso e funções |

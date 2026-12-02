@@ -227,11 +227,11 @@ function renderAcct(){
       <a role="menuitem" href="#" data-login>Entrar ou criar conta</a><a role="menuitem" href="#autores">Publicar na Velah</a>`;
     return;
   }
-  const roleL = { admin: 'Administração RSET', author: 'Leitor e autor na Velah', reader: 'Conta de leitor' }[PROFILE?.role || 'reader'];
+  const roleL = { admin: 'Administração G Publisher', author: 'Leitor e autor na Velah', reader: 'Conta de leitor' }[PROFILE?.role || 'reader'];
   acctMenu.innerHTML = `<div class="who"><b>${esc(S.name || USER.email)}</b><span>${esc(roleL)}${S.name ? ' · ' + esc(USER.email) : ''}</span></div>
     <a role="menuitem" href="#biblioteca">A minha biblioteca</a><a role="menuitem" href="#caderno">O meu caderno</a>
     ${isAuthorRole() ? '<a role="menuitem" href="#autor">Painel do autor <small>Autor</small></a>' : '<a role="menuitem" href="#autores">Publicar na Velah</a>'}
-    ${isAdmin() ? '<a role="menuitem" href="#admin">Administração <small>RSET</small></a>' : ''}
+    ${isAdmin() ? '<a role="menuitem" href="#admin">Administração <small>G Publisher</small></a>' : ''}
     <a role="menuitem" href="#" data-logout>Terminar sessão</a>
     <div class="sim"><p id="syncst">${SYNC.state === 'err' ? 'Sem ligação · tentamos outra vez' : 'Guardado na tua conta'}</p></div>`;
 }
@@ -355,7 +355,7 @@ function vQR(arg){
 /* ---------- autores ---------- */
 function vGate(){
   view.innerHTML = `<div class="gate"><div class="eyebrow">Painel do autor</div><h1>Esta área é para autores da Velah</h1>
-    <p>${USER ? 'A tua conta é de leitor.' : 'Entra com a tua conta.'} Quando publicas com a RSET Publisher, ativamos o acesso de autor nesta mesma conta: o mesmo login, mais um painel com vendas, receitas e leitores.</p>
+    <p>${USER ? 'A tua conta é de leitor.' : 'Entra com a tua conta.'} Quando publicas com a G Publisher, ativamos o acesso de autor nesta mesma conta: o mesmo login, mais um painel com vendas, receitas e leitores.</p>
     <div class="row"><a class="btn primary" href="#autores">Como publicar na Velah</a>${USER ? '' : '<button class="btn ghost" data-login>Entrar</button>'}</div></div>`;
 }
 function vForAuthors(){
@@ -363,7 +363,7 @@ function vForAuthors(){
   <section class="authors" style="margin-top:8px">
     <div><div class="eyebrow">Velah para autores</div>
       <h2>O teu livro, os teus leitores, a tua margem.</h2>
-      <p style="color:var(--dim);margin:0 0 18px">A Velah é uma loja escolhida a dedo. Publicamos livros de desenvolvimento pessoal feitos com a RSET Publisher, com capa da Coleção Velah e um leitor pensado para a noite.</p>
+      <p style="color:var(--dim);margin:0 0 18px">A Velah é uma loja escolhida a dedo. Publicamos livros de desenvolvimento pessoal feitos com a G Publisher, com capa da Coleção Velah e um leitor pensado para a noite.</p>
       <div class="row"><button class="btn primary" data-apply>Quero publicar na Velah</button>${isAuthorRole() ? '<a class="btn ghost" href="#autor">Abrir o meu painel</a>' : ''}</div>
     </div>
     <ul>
@@ -376,7 +376,7 @@ function vForAuthors(){
     <div class="sec-head"><div><div class="eyebrow">Como funciona</div><h2>Uma conta, duas áreas</h2></div><p>Continuas a ser leitor: compras e lês como toda a gente. O painel de autor aparece no menu da tua conta quando o teu livro entra na loja.</p></div>
     <div class="steps">
       <div><b>Candidatas-te</b><span>Contas-nos a ideia ou envias o manuscrito.</span></div>
-      <div><b>Escrevemos contigo</b><span>Um Programa de Autor RSET leva o livro até à versão final.</span></div>
+      <div><b>Escrevemos contigo</b><span>Um Programa de Autor G Publisher leva o livro até à versão final.</span></div>
       <div><b>Ativamos o teu acesso</b><span>A tua conta Velah ganha o painel de autor.</span></div>
       <div><b>Publicas e vendes</b><span>O livro entra na loja e acompanhas vendas e leitores.</span></div>
     </div>
@@ -385,7 +385,7 @@ function vForAuthors(){
 }
 function applyModal(){
   layer.innerHTML = `<div class="scrim" data-close><div class="modal" role="dialog" aria-modal="true" aria-labelledby="apt">
-    <h2 id="apt">Quero publicar na Velah</h2><p style="color:var(--dim);margin:0 0 14px">Conta-nos quem és e o livro que tens em mente. A equipa RSET responde-te por email.</p>
+    <h2 id="apt">Quero publicar na Velah</h2><p style="color:var(--dim);margin:0 0 14px">Conta-nos quem és e o livro que tens em mente. A equipa G Publisher responde-te por email.</p>
     <form id="apf"><div class="field"><label for="ap-n">Nome</label><input id="ap-n" required maxlength="120" value="${esc(S.name || '')}"></div>
     <div class="field"><label for="ap-e">Email</label><input id="ap-e" type="email" required maxlength="200" value="${esc(USER?.email || '')}"></div>
     <div class="field"><label for="ap-m">O teu livro</label><textarea id="ap-m" rows="4" maxlength="4000" placeholder="Tema, para quem é, em que fase está."></textarea></div>
@@ -435,7 +435,7 @@ async function vAuthor(){
 /* ---------- textos legais (rascunho a validar por jurista) ---------- */
 function vLegal(kind){
   const T = {
-    termos: ['Termos e condições', `<p>A Velah Books é uma plataforma da RSET Publisher para venda de livros digitais. Ao criar conta e comprar, aceitas estes termos.</p>
+    termos: ['Termos e condições', `<p>A Velah Books é uma plataforma da G Publisher para venda de livros digitais. Ao criar conta e comprar, aceitas estes termos.</p>
       <h3>Compra e acesso</h3><p>Cada livro é comprado uma vez, sem subscrição, e fica disponível na tua conta para leitura pessoal no leitor Velah. Os livros em pré-venda abrem na data de lançamento indicada.</p>
       <h3>Direito de livre resolução</h3><p>Nos conteúdos digitais, ao começares a ler um livro comprado reconheces que perdes o direito de livre resolução de 14 dias, nos termos da lei aplicável. Se não abriste o livro, podes pedir o reembolso nesse prazo.</p>
       <h3>Uso pessoal</h3><p>Os livros têm direitos de autor. Não é permitido copiar, distribuir ou revender o conteúdo. Cada exemplar mostra o nome de quem o comprou.</p>
@@ -443,7 +443,7 @@ function vLegal(kind){
     privacidade: ['Política de privacidade', `<p>Tratamos apenas os dados necessários para a tua conta, as tuas compras e a tua leitura: email, nome, livros, ponto de leitura, sublinhados, notas e respostas do caderno.</p>
       <h3>O que fica privado</h3><p>O teu caderno, sublinhados, respostas e noites de leitura são só teus. Os autores veem apenas números agregados (por exemplo, quantos leitores terminaram cada capítulo).</p>
       <h3>Contacto dos autores</h3><p>Só partilhamos o teu nome e email com o autor se o autorizares no momento da compra. Podes retirar essa autorização a qualquer momento.</p>
-      <h3>Os teus direitos</h3><p>Podes pedir acesso, correção ou eliminação dos teus dados a qualquer momento através do email da RSET Publisher. Os pagamentos são processados pela Stripe e não guardamos dados de cartão.</p>`]
+      <h3>Os teus direitos</h3><p>Podes pedir acesso, correção ou eliminação dos teus dados a qualquer momento através do email da G Publisher. Os pagamentos são processados pela Stripe e não guardamos dados de cartão.</p>`]
   }[kind];
   view.innerHTML = `<article class="legal"><div class="eyebrow">Velah Books · rascunho em revisão jurídica</div><h1>${T[0]}</h1>${T[1]}</article>`;
 }
@@ -585,8 +585,8 @@ let SOON_OPEN = false;
 function soonHTML(){
   const btn = u => `<button class="btn ghost small" data-notify="${u.id}">${S.notify[u.id] ? 'Aviso ativo' : 'Avisar-me'}</button>`;
   const item = u => `<div class="soon-item">${coverEl(u.id)}<div class="soon-txt">${u.n ? `<em class="soon-n">N.º ${String(u.n).padStart(2,'0')}</em>` : ''}<b>${esc(u.title)}</b><span>${esc([u.when, u.where].map(x => (x || '').trim()).filter(Boolean).join(' · ') || u.sub)}</span>${btn(u)}</div></div>`;
-  const dated = UPCOMING.filter(u => u.when);
-  const rest = UPCOMING.filter(u => !u.when);
+  const dated = UPCOMING.filter(u => u.when || !u.series);
+  const rest = UPCOMING.filter(u => !u.when && u.series);
   const FIRST = 6;
   let h = dated.length ? `<div class="soon">${dated.map(item).join('')}</div>` : '';
   if(rest.length){

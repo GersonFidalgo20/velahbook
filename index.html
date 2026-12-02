@@ -575,7 +575,7 @@ footer.foot a{color:inherit}
 <main class="wrap" id="view" aria-live="polite"></main>
 
 <footer class="foot"><div class="wrap">
-  <span>Velah Books · Iluminando o teu futuro · uma plataforma RSET Publisher · <a href="#autores">Para autores</a></span>
+  <span>Velah Books · Iluminando o teu futuro · uma plataforma G Publisher, parte do ecossistema Gerson Fidalgo · <a href="#autores">Para autores</a></span>
   <span><a href="#termos">Termos</a> · <a href="#privacidade">Privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></span>
 </div></footer>
 
@@ -738,7 +738,7 @@ function vStore(){
   view.innerHTML = `
   <section class="hero">
     <div>
-      <div class="eyebrow">Livros RSET Publisher · edição digital</div>
+      <div class="eyebrow">Livros G Publisher · edição digital</div>
       <h1>Livros para ler à noite, <em>à luz certa.</em></h1>
       <p class="lead">Compra um livro de cada vez e fica com ele para sempre na tua biblioteca. O leitor foi feito para a última hora do dia: luz âmbar, letra grande e um temporizador que apaga a página quando adormeces.</p>
       <p class="verse">Livros para crescer, feitos para a noite.<span>Compras uma vez · 80% para quem escreve · PT · ES</span></p>
@@ -775,7 +775,7 @@ function vStore(){
     <div>
       <div class="eyebrow">Para autores</div>
       <h2>O teu livro, os teus leitores, a tua margem.</h2>
-      <p style="color:var(--dim);margin:0 0 18px">Quem escreve com a RSET Publisher publica aqui no dia em que o manuscrito fecha. Sem esperar por uma loja, sem perder o contacto com quem te lê.</p>
+      <p style="color:var(--dim);margin:0 0 18px">Quem escreve com a G Publisher publica aqui no dia em que o manuscrito fecha. Sem esperar por uma loja, sem perder o contacto com quem te lê.</p>
       <a class="btn primary" href="#autores">Publicar na Velah</a>
     </div>
     <ul>
@@ -1652,7 +1652,7 @@ function vGift(code){
 }
 
 /* ---------------- account & roles ---------------- */
-// Uma conta para toda a gente. "Autor" é uma permissão que a RSET ativa (no protótipo, simulada no menu da conta).
+// Uma conta para toda a gente. "Autor" é uma permissão que a G Publisher ativa (no protótipo, simulada no menu da conta).
 const isAuthor = () => S.role==='author';
 const acctBtn = document.getElementById('acctBtn'), acctMenu = document.getElementById('acctMenu');
 function initials(n){ const p=(n||'').trim().split(/\s+/).filter(Boolean); return p.length? (p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase() : ''; }
@@ -1666,7 +1666,7 @@ function renderAcct(){
     <a role="menuitem" href="#caderno">O meu caderno</a>
     ${isAuthor()?'<a role="menuitem" href="#autor">Painel do autor <small>Autor</small></a>':'<a role="menuitem" href="#autores">Publicar na Velah</a>'}
     <div class="sim"><label for="roleSw">Simular conta de autor <input type="checkbox" class="switch" id="roleSw" ${isAuthor()?'checked':''}></label>
-    <p>Só neste protótipo. Na versão real, a RSET ativa o acesso de autor quando assina contrato contigo.</p></div>`;
+    <p>Só neste protótipo. Na versão real, a G Publisher ativa o acesso de autor quando assina contrato contigo.</p></div>`;
 }
 function setRole(r){ S.role=r; save(); renderAcct(); toast(r==='author'?'Agora vês a Velah como autor':'Agora vês a Velah como leitor'); const h=(location.hash||'').slice(1); if(h==='autor'||h==='autores') route(); }
 function toggleMenu(open){ acctMenu.hidden=!open; acctBtn.setAttribute('aria-expanded', String(open)); }
@@ -1679,7 +1679,7 @@ document.addEventListener('click', e=>{ if(e.target.closest('[data-role-on]')){ 
 
 function vGate(){
   view.innerHTML = `<div class="gate"><div class="eyebrow">Painel do autor</div><h1>Esta área é para autores da Velah</h1>
-    <p>A tua conta é de leitor. Quando publicas com a RSET Publisher, ativamos o acesso de autor nesta mesma conta: o mesmo login, mais um painel com vendas, receitas e leitores.</p>
+    <p>A tua conta é de leitor. Quando publicas com a G Publisher, ativamos o acesso de autor nesta mesma conta: o mesmo login, mais um painel com vendas, receitas e leitores.</p>
     <div class="row"><a class="btn primary" href="#autores">Como publicar na Velah</a><button class="btn ghost" data-role-on>Simular conta de autor</button></div></div>`;
 }
 function vForAuthors(){
@@ -1687,7 +1687,7 @@ function vForAuthors(){
   <section class="authors" style="margin-top:8px">
     <div><div class="eyebrow">Velah para autores</div>
       <h2>O teu livro, os teus leitores, a tua margem.</h2>
-      <p style="color:var(--dim);margin:0 0 18px">A Velah é uma loja escolhida a dedo. Publicamos livros de desenvolvimento pessoal feitos com a RSET Publisher, com capa da Coleção Velah e leitor pensado para a noite.</p>
+      <p style="color:var(--dim);margin:0 0 18px">A Velah é uma loja escolhida a dedo. Publicamos livros de desenvolvimento pessoal feitos com a G Publisher, com capa da Coleção Velah e leitor pensado para a noite.</p>
       <div class="row"><button class="btn primary" data-apply>Quero publicar na Velah</button>${isAuthor()?'<a class="btn ghost" href="#autor">Abrir o meu painel</a>':'<button class="btn ghost" data-role-on>Já sou autor · simular</button>'}</div>
     </div>
     <ul>
@@ -1700,12 +1700,12 @@ function vForAuthors(){
     <div class="sec-head"><div><div class="eyebrow">Como funciona</div><h2>Uma conta, duas áreas</h2></div><p>Continuas a ser leitor: compras e lês como toda a gente. O painel de autor aparece no menu da tua conta quando o teu livro entra na loja.</p></div>
     <div class="steps">
       <div><b>Candidatas-te</b><span>Contas-nos a ideia ou envias o manuscrito.</span></div>
-      <div><b>Escrevemos contigo</b><span>Um Programa de Autor RSET leva o livro até à versão final.</span></div>
+      <div><b>Escrevemos contigo</b><span>Um Programa de Autor G Publisher leva o livro até à versão final.</span></div>
       <div><b>Ativamos o teu acesso</b><span>A tua conta Velah ganha o painel de autor.</span></div>
       <div><b>Publicas e vendes</b><span>O livro entra na loja e acompanhas vendas e leitores.</span></div>
     </div>
   </section>`;
-  view.querySelector('[data-apply]').onclick = ()=> toast('Pedido enviado (simulado). A RSET entra em contacto.');
+  view.querySelector('[data-apply]').onclick = ()=> toast('Pedido enviado (simulado). A G Publisher entra em contacto.');
 }
 
 /* ---------------- router ---------------- */
@@ -1965,11 +1965,11 @@ function renderAcct(){
       <a role="menuitem" href="#" data-login>Entrar ou criar conta</a><a role="menuitem" href="#autores">Publicar na Velah</a>`;
     return;
   }
-  const roleL = { admin: 'Administração RSET', author: 'Leitor e autor na Velah', reader: 'Conta de leitor' }[PROFILE?.role || 'reader'];
+  const roleL = { admin: 'Administração G Publisher', author: 'Leitor e autor na Velah', reader: 'Conta de leitor' }[PROFILE?.role || 'reader'];
   acctMenu.innerHTML = `<div class="who"><b>${esc(S.name || USER.email)}</b><span>${esc(roleL)}${S.name ? ' · ' + esc(USER.email) : ''}</span></div>
     <a role="menuitem" href="#biblioteca">A minha biblioteca</a><a role="menuitem" href="#caderno">O meu caderno</a>
     ${isAuthorRole() ? '<a role="menuitem" href="#autor">Painel do autor <small>Autor</small></a>' : '<a role="menuitem" href="#autores">Publicar na Velah</a>'}
-    ${isAdmin() ? '<a role="menuitem" href="#admin">Administração <small>RSET</small></a>' : ''}
+    ${isAdmin() ? '<a role="menuitem" href="#admin">Administração <small>G Publisher</small></a>' : ''}
     <a role="menuitem" href="#" data-logout>Terminar sessão</a>
     <div class="sim"><p id="syncst">${SYNC.state === 'err' ? 'Sem ligação · tentamos outra vez' : 'Guardado na tua conta'}</p></div>`;
 }
@@ -2093,7 +2093,7 @@ function vQR(arg){
 /* ---------- autores ---------- */
 function vGate(){
   view.innerHTML = `<div class="gate"><div class="eyebrow">Painel do autor</div><h1>Esta área é para autores da Velah</h1>
-    <p>${USER ? 'A tua conta é de leitor.' : 'Entra com a tua conta.'} Quando publicas com a RSET Publisher, ativamos o acesso de autor nesta mesma conta: o mesmo login, mais um painel com vendas, receitas e leitores.</p>
+    <p>${USER ? 'A tua conta é de leitor.' : 'Entra com a tua conta.'} Quando publicas com a G Publisher, ativamos o acesso de autor nesta mesma conta: o mesmo login, mais um painel com vendas, receitas e leitores.</p>
     <div class="row"><a class="btn primary" href="#autores">Como publicar na Velah</a>${USER ? '' : '<button class="btn ghost" data-login>Entrar</button>'}</div></div>`;
 }
 function vForAuthors(){
@@ -2101,7 +2101,7 @@ function vForAuthors(){
   <section class="authors" style="margin-top:8px">
     <div><div class="eyebrow">Velah para autores</div>
       <h2>O teu livro, os teus leitores, a tua margem.</h2>
-      <p style="color:var(--dim);margin:0 0 18px">A Velah é uma loja escolhida a dedo. Publicamos livros de desenvolvimento pessoal feitos com a RSET Publisher, com capa da Coleção Velah e um leitor pensado para a noite.</p>
+      <p style="color:var(--dim);margin:0 0 18px">A Velah é uma loja escolhida a dedo. Publicamos livros de desenvolvimento pessoal feitos com a G Publisher, com capa da Coleção Velah e um leitor pensado para a noite.</p>
       <div class="row"><button class="btn primary" data-apply>Quero publicar na Velah</button>${isAuthorRole() ? '<a class="btn ghost" href="#autor">Abrir o meu painel</a>' : ''}</div>
     </div>
     <ul>
@@ -2114,7 +2114,7 @@ function vForAuthors(){
     <div class="sec-head"><div><div class="eyebrow">Como funciona</div><h2>Uma conta, duas áreas</h2></div><p>Continuas a ser leitor: compras e lês como toda a gente. O painel de autor aparece no menu da tua conta quando o teu livro entra na loja.</p></div>
     <div class="steps">
       <div><b>Candidatas-te</b><span>Contas-nos a ideia ou envias o manuscrito.</span></div>
-      <div><b>Escrevemos contigo</b><span>Um Programa de Autor RSET leva o livro até à versão final.</span></div>
+      <div><b>Escrevemos contigo</b><span>Um Programa de Autor G Publisher leva o livro até à versão final.</span></div>
       <div><b>Ativamos o teu acesso</b><span>A tua conta Velah ganha o painel de autor.</span></div>
       <div><b>Publicas e vendes</b><span>O livro entra na loja e acompanhas vendas e leitores.</span></div>
     </div>
@@ -2123,7 +2123,7 @@ function vForAuthors(){
 }
 function applyModal(){
   layer.innerHTML = `<div class="scrim" data-close><div class="modal" role="dialog" aria-modal="true" aria-labelledby="apt">
-    <h2 id="apt">Quero publicar na Velah</h2><p style="color:var(--dim);margin:0 0 14px">Conta-nos quem és e o livro que tens em mente. A equipa RSET responde-te por email.</p>
+    <h2 id="apt">Quero publicar na Velah</h2><p style="color:var(--dim);margin:0 0 14px">Conta-nos quem és e o livro que tens em mente. A equipa G Publisher responde-te por email.</p>
     <form id="apf"><div class="field"><label for="ap-n">Nome</label><input id="ap-n" required maxlength="120" value="${esc(S.name || '')}"></div>
     <div class="field"><label for="ap-e">Email</label><input id="ap-e" type="email" required maxlength="200" value="${esc(USER?.email || '')}"></div>
     <div class="field"><label for="ap-m">O teu livro</label><textarea id="ap-m" rows="4" maxlength="4000" placeholder="Tema, para quem é, em que fase está."></textarea></div>
@@ -2173,7 +2173,7 @@ async function vAuthor(){
 /* ---------- textos legais (rascunho a validar por jurista) ---------- */
 function vLegal(kind){
   const T = {
-    termos: ['Termos e condições', `<p>A Velah Books é uma plataforma da RSET Publisher para venda de livros digitais. Ao criar conta e comprar, aceitas estes termos.</p>
+    termos: ['Termos e condições', `<p>A Velah Books é uma plataforma da G Publisher para venda de livros digitais. Ao criar conta e comprar, aceitas estes termos.</p>
       <h3>Compra e acesso</h3><p>Cada livro é comprado uma vez, sem subscrição, e fica disponível na tua conta para leitura pessoal no leitor Velah. Os livros em pré-venda abrem na data de lançamento indicada.</p>
       <h3>Direito de livre resolução</h3><p>Nos conteúdos digitais, ao começares a ler um livro comprado reconheces que perdes o direito de livre resolução de 14 dias, nos termos da lei aplicável. Se não abriste o livro, podes pedir o reembolso nesse prazo.</p>
       <h3>Uso pessoal</h3><p>Os livros têm direitos de autor. Não é permitido copiar, distribuir ou revender o conteúdo. Cada exemplar mostra o nome de quem o comprou.</p>
@@ -2181,7 +2181,7 @@ function vLegal(kind){
     privacidade: ['Política de privacidade', `<p>Tratamos apenas os dados necessários para a tua conta, as tuas compras e a tua leitura: email, nome, livros, ponto de leitura, sublinhados, notas e respostas do caderno.</p>
       <h3>O que fica privado</h3><p>O teu caderno, sublinhados, respostas e noites de leitura são só teus. Os autores veem apenas números agregados (por exemplo, quantos leitores terminaram cada capítulo).</p>
       <h3>Contacto dos autores</h3><p>Só partilhamos o teu nome e email com o autor se o autorizares no momento da compra. Podes retirar essa autorização a qualquer momento.</p>
-      <h3>Os teus direitos</h3><p>Podes pedir acesso, correção ou eliminação dos teus dados a qualquer momento através do email da RSET Publisher. Os pagamentos são processados pela Stripe e não guardamos dados de cartão.</p>`]
+      <h3>Os teus direitos</h3><p>Podes pedir acesso, correção ou eliminação dos teus dados a qualquer momento através do email da G Publisher. Os pagamentos são processados pela Stripe e não guardamos dados de cartão.</p>`]
   }[kind];
   view.innerHTML = `<article class="legal"><div class="eyebrow">Velah Books · rascunho em revisão jurídica</div><h1>${T[0]}</h1>${T[1]}</article>`;
 }
@@ -2323,8 +2323,8 @@ let SOON_OPEN = false;
 function soonHTML(){
   const btn = u => `<button class="btn ghost small" data-notify="${u.id}">${S.notify[u.id] ? 'Aviso ativo' : 'Avisar-me'}</button>`;
   const item = u => `<div class="soon-item">${coverEl(u.id)}<div class="soon-txt">${u.n ? `<em class="soon-n">N.º ${String(u.n).padStart(2,'0')}</em>` : ''}<b>${esc(u.title)}</b><span>${esc([u.when, u.where].map(x => (x || '').trim()).filter(Boolean).join(' · ') || u.sub)}</span>${btn(u)}</div></div>`;
-  const dated = UPCOMING.filter(u => u.when);
-  const rest = UPCOMING.filter(u => !u.when);
+  const dated = UPCOMING.filter(u => u.when || !u.series);
+  const rest = UPCOMING.filter(u => !u.when && u.series);
   const FIRST = 6;
   let h = dated.length ? `<div class="soon">${dated.map(item).join('')}</div>` : '';
   if(rest.length){
@@ -2337,7 +2337,7 @@ function soonHTML(){
 }
 
 /* ================= Velah · administração (só papel admin) ================= */
-// Manuscrito .md → capítulos (o mesmo formato dos manuscritos do projeto RSET).
+// Manuscrito .md → capítulos (o mesmo formato dos manuscritos do projeto G Publisher).
 function mdTransform(md){
   md = md.replace(/:::box\n([\s\S]*?)\n:::/g, (_, a) => '<div class="box">\n\n' + a.trim() + '\n\n</div>');
   md = md.replace(/\[\[QR:\s*(.+?)\]\]/g, (_, a) => `<div class="qr"><span>${a.trim()}</span><em>Disponível no lançamento</em></div>`);
@@ -2376,7 +2376,7 @@ let ADM = { tab: 'livros', parsed: null, edit: null };
 const ADM_TABS = [['geral', 'Visão geral'], ['livros', 'Livros'], ['importar', 'Importar manuscrito'], ['acessos', 'Acessos e papéis'], ['codigos', 'Códigos do impresso'], ['prendas', 'Prendas'], ['candidaturas', 'Candidaturas']];
 async function vAdmin(tab){
   ADM.tab = tab || ADM.tab;
-  view.innerHTML = `<div class="dash-head"><div><div class="eyebrow">Administração · RSET Publisher</div><h1>Velah Books</h1></div><a class="btn ghost" href="#loja">Ver a loja</a></div>
+  view.innerHTML = `<div class="dash-head"><div><div class="eyebrow">Administração · G Publisher</div><h1>Velah Books</h1></div><a class="btn ghost" href="#loja">Ver a loja</a></div>
     <nav class="admtabs" aria-label="Secções">${ADM_TABS.map(([k, l]) => `<a href="#admin/${k}" aria-current="${k === ADM.tab ? 'page' : 'false'}">${l}</a>`).join('')}</nav>
     <div id="adm" class="adm"></div>`;
   const el = document.getElementById('adm');
@@ -2474,7 +2474,7 @@ function bookForm(el, b, parsed){
 }
 
 async function admImport(el){
-  el.innerHTML = `<div class="panelbox"><h3>1 · Manuscrito</h3><p class="hint">Carrega o ficheiro .md do manuscrito final (o mesmo formato dos livros do projeto RSET), ou cola o texto. Títulos com <code>#</code> são partes e <code>##</code> são capítulos. Os exercícios <code>\\line</code>, <code>\\sign</code>, <code>:::box</code> e <code>[[QR: …]]</code> são reconhecidos.</p>
+  el.innerHTML = `<div class="panelbox"><h3>1 · Manuscrito</h3><p class="hint">Carrega o ficheiro .md do manuscrito final (o mesmo formato dos livros do projeto G Publisher), ou cola o texto. Títulos com <code>#</code> são partes e <code>##</code> são capítulos. Os exercícios <code>\\line</code>, <code>\\sign</code>, <code>:::box</code> e <code>[[QR: …]]</code> são reconhecidos.</p>
     <div class="row"><input type="file" id="mf" accept=".md,.markdown,.txt,text/markdown,text/plain"><span class="hint">ou</span></div>
     <textarea id="mt" rows="8" placeholder="# Título do livro&#10;&#10;## Introdução&#10;…" style="width:100%;margin-top:10px"></textarea>
     <div class="row" style="margin-top:10px"><button class="btn primary" id="mp">Analisar capítulos</button>
@@ -2550,7 +2550,7 @@ async function admCand(el){
 }
 
 
-/* ---------- Capas da RSET: carregar para o Storage e ligar ao livro ---------- */
+/* ---------- Capas da G Publisher: carregar para o Storage e ligar ao livro ---------- */
 async function uploadCover(slug, file){
   if(!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Formato não suportado: usa JPG, PNG ou WebP.');
   if(file.size > 8 * 1024 * 1024) throw new Error('Imagem acima de 8 MB.');

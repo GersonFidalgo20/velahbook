@@ -1,5 +1,5 @@
 /* ================= Velah · administração (só papel admin) ================= */
-// Manuscrito .md → capítulos (o mesmo formato dos manuscritos do projeto RSET).
+// Manuscrito .md → capítulos (o mesmo formato dos manuscritos do projeto G Publisher).
 function mdTransform(md){
   md = md.replace(/:::box\n([\s\S]*?)\n:::/g, (_, a) => '<div class="box">\n\n' + a.trim() + '\n\n</div>');
   md = md.replace(/\[\[QR:\s*(.+?)\]\]/g, (_, a) => `<div class="qr"><span>${a.trim()}</span><em>Disponível no lançamento</em></div>`);
@@ -38,7 +38,7 @@ let ADM = { tab: 'livros', parsed: null, edit: null };
 const ADM_TABS = [['geral', 'Visão geral'], ['livros', 'Livros'], ['importar', 'Importar manuscrito'], ['acessos', 'Acessos e papéis'], ['codigos', 'Códigos do impresso'], ['prendas', 'Prendas'], ['candidaturas', 'Candidaturas']];
 async function vAdmin(tab){
   ADM.tab = tab || ADM.tab;
-  view.innerHTML = `<div class="dash-head"><div><div class="eyebrow">Administração · RSET Publisher</div><h1>Velah Books</h1></div><a class="btn ghost" href="#loja">Ver a loja</a></div>
+  view.innerHTML = `<div class="dash-head"><div><div class="eyebrow">Administração · G Publisher</div><h1>Velah Books</h1></div><a class="btn ghost" href="#loja">Ver a loja</a></div>
     <nav class="admtabs" aria-label="Secções">${ADM_TABS.map(([k, l]) => `<a href="#admin/${k}" aria-current="${k === ADM.tab ? 'page' : 'false'}">${l}</a>`).join('')}</nav>
     <div id="adm" class="adm"></div>`;
   const el = document.getElementById('adm');
@@ -136,7 +136,7 @@ function bookForm(el, b, parsed){
 }
 
 async function admImport(el){
-  el.innerHTML = `<div class="panelbox"><h3>1 · Manuscrito</h3><p class="hint">Carrega o ficheiro .md do manuscrito final (o mesmo formato dos livros do projeto RSET), ou cola o texto. Títulos com <code>#</code> são partes e <code>##</code> são capítulos. Os exercícios <code>\\line</code>, <code>\\sign</code>, <code>:::box</code> e <code>[[QR: …]]</code> são reconhecidos.</p>
+  el.innerHTML = `<div class="panelbox"><h3>1 · Manuscrito</h3><p class="hint">Carrega o ficheiro .md do manuscrito final (o mesmo formato dos livros do projeto G Publisher), ou cola o texto. Títulos com <code>#</code> são partes e <code>##</code> são capítulos. Os exercícios <code>\\line</code>, <code>\\sign</code>, <code>:::box</code> e <code>[[QR: …]]</code> são reconhecidos.</p>
     <div class="row"><input type="file" id="mf" accept=".md,.markdown,.txt,text/markdown,text/plain"><span class="hint">ou</span></div>
     <textarea id="mt" rows="8" placeholder="# Título do livro&#10;&#10;## Introdução&#10;…" style="width:100%;margin-top:10px"></textarea>
     <div class="row" style="margin-top:10px"><button class="btn primary" id="mp">Analisar capítulos</button>
@@ -212,7 +212,7 @@ async function admCand(el){
 }
 
 
-/* ---------- Capas da RSET: carregar para o Storage e ligar ao livro ---------- */
+/* ---------- Capas da G Publisher: carregar para o Storage e ligar ao livro ---------- */
 async function uploadCover(slug, file){
   if(!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Formato não suportado: usa JPG, PNG ou WebP.');
   if(file.size > 8 * 1024 * 1024) throw new Error('Imagem acima de 8 MB.');
